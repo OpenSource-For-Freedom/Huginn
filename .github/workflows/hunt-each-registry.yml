@@ -45,9 +45,10 @@ jobs:
 
     steps:
       - name: Legion Runner
-        uses: Wraith-security/legion_runner@b459e7433723418301974a1f05098607b7e8d027
+        uses: Wraith-security/legion_runner@ec9a47873e01e2f8c778de056e5ede6bfb3a51af
         with:
           egress-policy: audit
+          ebpf: auto
           file-integrity: auto
 
       - name: Month-to-date minutes
@@ -144,9 +145,10 @@ jobs:
 
     steps:
       - name: Legion Runner
-        uses: Wraith-security/legion_runner@b459e7433723418301974a1f05098607b7e8d027
+        uses: Wraith-security/legion_runner@ec9a47873e01e2f8c778de056e5ede6bfb3a51af
         with:
           egress-policy: audit
+          ebpf: auto
           file-integrity: auto
 
       - name: Dispatch ${{ matrix.ecosystem }} capture

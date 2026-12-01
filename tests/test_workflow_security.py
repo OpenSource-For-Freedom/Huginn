@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 WORKFLOWS = Path(".github/workflows")
-LEGION_PIN = "Wraith-security/legion_runner@b459e7433723418301974a1f05098607b7e8d027"
+LEGION_PIN = "Wraith-security/legion_runner@ec9a47873e01e2f8c778de056e5ede6bfb3a51af"
 
 
 class WorkflowSecurityTests(unittest.TestCase):
