@@ -69,7 +69,7 @@ jobs:
           file-integrity: auto
 
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Minutes left this week
         id: budget
@@ -95,15 +95,15 @@ jobs:
           ebpf: auto
 
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.13"
 
       - name: Restore fresh-hunt state
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .huginn-state
           key: huginn-fresh-state-${{ github.run_id }}
@@ -180,7 +180,7 @@ jobs:
 
       - name: Upload fresh-hunt packet
         if: always() && steps.hunt.outputs.output_dir != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: huginn-fresh-${{ github.run_id }}
           path: ${{ steps.hunt.outputs.output_dir }}
@@ -189,7 +189,7 @@ jobs:
 
       - name: Save fresh-hunt state
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .huginn-state
           key: huginn-fresh-state-${{ github.run_id }}
