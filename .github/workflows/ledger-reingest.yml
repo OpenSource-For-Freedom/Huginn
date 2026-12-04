@@ -36,7 +36,7 @@ jobs:
           ebpf: auto
 
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Validate run ID
         env:
@@ -44,7 +44,7 @@ jobs:
         run: '[[ "$RUN_ID" =~ ^[0-9]+$ ]] || { echo "::error::run_id must be numeric"; exit 1; }'
 
       - name: Download ecosystem packets
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
           pattern: huginn-review-*-${{ github.event.inputs.run_id }}
           path: matrix-results
@@ -52,7 +52,7 @@ jobs:
           github-token: ${{ github.token }}
 
       - name: Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.13"
 
